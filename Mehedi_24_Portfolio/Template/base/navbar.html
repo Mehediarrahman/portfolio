@@ -1,0 +1,17 @@
+<header class="navbar">
+  <div class="logo">MyPortfolio</div>
+  <nav>
+    <ul>
+      <li><a href="{% url 'dashboard' %}" class="active">Dashboard</a></li>
+      <li>
+        <a href="{% url 'userDetails' %}" class="active">Update Profile</a>
+      </li>
+
+      <li><a href="{% url 'addProjects' %}">Add Projects</a></li>
+      <li><a href="{% url 'workExperience' %}">Add Work Experience</a></li>
+      <li><a href="{% url 'educationalQ' %}">Add Education</a></li>
+      <li><a href="{% url 'educationList' %}">Edit Education</a></li>
+      <li><a href="{% url 'logout' %}">Logout</a></li>
+    </ul>
+  </nav>
+</header>

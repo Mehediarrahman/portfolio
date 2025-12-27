@@ -1,0 +1,224 @@
+
+{% extends "base/base.html" %}
+{% block body %}
+  <html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Resume</title>
+  
+</head>
+<style>
+/* Reset and basic styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+  line-height: 1.6;
+  padding: 20px;
+}
+
+/* Resume Layout */
+.resume-container {
+  display: flex;
+  max-width: 900px;
+  margin: auto;
+  background: #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Sidebar */
+.sidebar {
+  background: #2e3a59;
+  color: #fff;
+  width: 30%;
+  padding: 30px 20px;
+}
+
+.sidebar h3 {
+  margin-bottom: 10px;
+  border-bottom: 1px solid #fff;
+  padding-bottom: 5px;
+}
+
+.profile img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 15px;
+}
+
+.profile h2 {
+  text-align: center;
+  font-size: 1.4em;
+}
+
+.profile p {
+  text-align: center;
+  color: #cfd3e0;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin-top: 10px;
+}
+
+.sidebar ul li {
+  margin-bottom: 8px;
+  font-size: 0.9em;
+}
+
+/* Main Content */
+.main-content {
+  width: 70%;
+  padding: 30px;
+}
+
+.main-content h2 {
+  color: #2e3a59;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #2e3a59;
+  display: inline-block;
+}
+
+.job, .edu {
+  margin-bottom: 20px;
+}
+
+.date {
+  float: right;
+  font-size: 0.9em;
+  color: #777;
+}
+
+ul {
+  list-style: disc inside;
+  margin-top: 5px;
+}
+
+.about p {
+  margin-top: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .resume-container {
+    flex-direction: column;
+  }
+
+  .sidebar, .main-content {
+    width: 100%;
+  }
+
+  .sidebar {
+    text-align: center;
+  }
+}
+
+</style>
+
+<body>
+{% comment %} <a class="btn btn-dark" href="{% url 'editProfile' get_userInfo.id %}">Edit Profile</a> {% endcomment %}
+<p>{% include "message.html" %}</p>
+
+  <div class="resume-container">
+
+    <aside class="sidebar">
+      <div class="profile">
+      
+          
+        
+          
+        <img src="{{get_userInfo.profile_image.url}}" alt="Profile Picture">
+        <h2 style="color: #cfd3e0;">{{get_userInfo.full_name}}</h2>
+        
+        
+      </div>
+
+      <div class="contact">
+        <h3>Contact</h3>
+        
+        <ul>
+          <li>Email: {{get_user.email}}</li>
+          <li>Phone: {{get_userInfo.phone}}</li>
+          <li>Location: {{get_userInfo.address}}</li>
+        
+        </ul>
+      </div>
+  
+
+      <div class="skills">
+        <h3>Skills</h3>
+        <ul>
+          <li>HTML & CSS</li>
+          <li>JavaScript</li>
+          <li>React.js</li>
+          <li>Python</li>
+          <li>Git & GitHub</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="about">
+        
+        <h3>Projects</h3>
+        {% for i in get_projectInfo %}
+          <ul>
+          <li><b>Project Name:</b> {{i.project_name}}</li>
+          <li><b>Descriptions:</b> {{i.descriptions}}</li>
+          <li><b>Completed Date:</b> {{i.completed_date}}</li>
+        
+        </ul>
+        {% endfor %}
+          
+        
+      </section>
+
+      <section class="experience">
+        <h3>Experience</h3>
+        
+        {% for i in get_workInfo %}
+          
+        
+          
+        <div class="job">
+          <h5>* {{i.designation}}</h5>
+          <span class="date">{{i.start_date}} - {{i.end_date}}</span>
+          <p>{{i.company_name}}</p>          
+        </div>
+        {% endfor %}
+
+        
+      </section>  
+
+  
+      <section class="education">
+        
+        <h3>Education</h3>
+        {% for i in get_educationInfo %}
+        <div class="edu">
+          <h5>{{i.degree}}</h5>          
+          <span class="date">{{i.grade}}</span>
+          <span class="date">({{i.passing_year}})</span>
+          <p>{{i.institute}}</p>
+        </div>
+        {% endfor %}
+      </section>
+    </main>
+
+  </div>
+
+</body>
+</html>
+
+{% endblock body %}
+

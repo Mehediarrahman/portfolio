@@ -1,0 +1,39 @@
+{% extends "base/base.html" %}
+
+
+{% block body %}
+
+
+<a class="btn btn-dark" href="{% url 'projectList' %}">Project List</a>
+  <div class="container">
+    <h1>Add New Project</h1>
+    <form action="" method="post">
+        {% csrf_token %}
+      <div class="input-group">
+        <label for="project-title">Project Name</label>
+        <input type="text" id="project-title" name="project_name" placeholder="Enter project title">
+      </div>
+
+  
+
+      <div class="input-group">
+        <label for="project-desc">Description</label>
+        <textarea id="project-desc" name="descriptions" rows="5" placeholder="Describe your project..."></textarea>
+      </div>
+
+      <div class="input-group">
+        <label for="project-link">Completed Date</label>
+        <input type="date" id="project-link" name="completed_date" placeholder="15-05-2025">
+      </div>
+
+      <input class='btn btn-dark' type="submit" value="Add Project">
+    </form>
+  </div>
+
+  
+{% endblock body %}
+
+
+
+
+

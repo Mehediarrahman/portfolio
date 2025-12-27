@@ -1,0 +1,66 @@
+{% extends "base/base.html" %}
+{% block body %}
+<style>
+form {
+  border-radius: 5px;
+  background-color: #f2f2f2;
+  padding: 20px;
+}
+
+label {display: block;}
+
+input,textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input[type=submit] {
+  width: 100%;
+  background-color: #4CAF50;
+  color: white;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: #45a049;
+}
+</style>
+  <div class="container">
+    <h1>Edit Project</h1>
+    <form action="" method="post">
+        {% csrf_token %}
+      <div class="input-group">
+        <label for="project-title">Project Name</label>
+        <input type="text" value="{{get_id.project_name}}" id="project-title" name="project_name" placeholder="Enter project title">
+      </div>
+
+  
+
+      <div class="input-group">
+        <label for="project-desc">Description</label>
+        <textarea id="project-desc" name="descriptions" rows="5" placeholder="Describe your project...">{{get_id.descriptions}}</textarea>
+      </div>
+
+      <div class="input-group">
+        <label for="project-link">Completed Date</label>
+        <input type="date" value="{{get_id.completed_date|date:'Y-m-d'}}" id="project-link" name="completed_date" placeholder="15-05-2025">
+      </div>
+
+      <input class="btn" type="submit" value="Edit Project">
+    </form>
+  </div>
+
+
+
+{% endblock body %}
+
+
